@@ -17,7 +17,7 @@ interface BlogCardProps {
 
 const BlogCard = ({ id, image, category, title, excerpt, date, readTime, animationDelay }: BlogCardProps) => {
   return (
-    <Card 
+    <Card
       className={`group overflow-hidden border-border bg-card transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/20 opacity-0 animate-fade-in-up ${animationDelay || ''}`}
     >
       <Link to={`/blog/${id}`} className="block">
@@ -29,20 +29,12 @@ const BlogCard = ({ id, image, category, title, excerpt, date, readTime, animati
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/0 to-background/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         </div>
-        
+
         <div className="p-6 space-y-4">
           <Badge variant="secondary" className="text-xs font-medium">
             {category}
           </Badge>
-          
-          <h3 className="text-xl font-bold text-card-foreground group-hover:text-primary transition-colors duration-300 line-clamp-2">
-            {title}
-          </h3>
-          
-          <p className="text-muted-foreground text-sm line-clamp-3">
-            {excerpt}
-          </p>
-          
+
           <div className="flex items-center justify-between pt-2">
             <div className="flex items-center gap-4 text-xs text-muted-foreground">
               <div className="flex items-center gap-1.5">
@@ -54,16 +46,26 @@ const BlogCard = ({ id, image, category, title, excerpt, date, readTime, animati
                 <span>{readTime}</span>
               </div>
             </div>
-            
-            <Button 
-              variant="ghost" 
-              size="sm" 
+          </div>
+          <h3 className="text-xl font-bold text-card-foreground group-hover:text-primary transition-colors duration-300 line-clamp-2">
+            {title}
+          </h3>
+
+          <p className="text-muted-foreground text-sm line-clamp-3">
+            {excerpt}
+          </p>
+
+          <div className="flex items-center justify-center pt-2">
+            <Button
+              variant="ghost"
+              size="sm"
               className="text-primary hover:text-primary hover:bg-primary/10 transition-all group/btn"
             >
               Read More
               <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover/btn:translate-x-1" />
             </Button>
           </div>
+
         </div>
       </Link>
     </Card>
